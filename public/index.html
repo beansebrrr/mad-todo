@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#0f6b66">
+  <title>Taskulater - Student Planner</title>
+  <script type="module" src="app.js"></script>
+  <link rel="stylesheet" href="preflight.css">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <div>
+        <h1>Taskulater</h1>
+        <p class="summary" id="taskSummary">Loading tasks…</p>
+      </div>
+      <div class="sync-box">
+        <span class="chip" id="connectionChip" data-online="true">Online</span>
+        <button type="button" id="syncButton" class="btn btn--quiet">Sync now</button>
+      </div>
+    </header>
+    <p class="sync-status" id="syncStatus" role="status"></p>
+
+    <form id="taskForm" class="panel" novalidate>
+      <h2>New task</h2>
+
+      <div class="field">
+        <label for="taskInput">What do you need to do?</label>
+        <input type="text" id="taskInput" name="title" placeholder="e.g. Hand in assignment at the library"
+          autocomplete="off" required aria-describedby="formError">
+        <p class="field-error" id="formError" role="alert" hidden></p>
+      </div>
+
+      <!-- Geolocation controls live inside the existing task form. -->
+      <fieldset class="location-field">
+        <legend>Location <span class="optional">(optional)</span></legend>
+        <p class="hint" id="locationHint">
+          Pin where this task happens. Your browser asks for permission when you
+          tap the button. Only these coordinates are saved with the task; your
+          location is never tracked in the background.
+        </p>
+        <div class="location-actions">
+          <button type="button" id="getLocationBtn" class="btn btn--secondary" aria-describedby="locationHint">
+            Get My Location
+          </button>
+          <button type="button" id="clearLocationBtn" class="btn btn--quiet" hidden>
+            Remove location
+          </button>
+        </div>
+        <p id="locationStatus" class="location-status" aria-live="polite">No location selected.</p>
+        <a id="openMapLink" target="_blank" rel="noopener" hidden>View location on map</a>
+      </fieldset>
+
+      <button type="submit" class="btn btn--primary">Add task</button>
+    </form>
+
+    <section aria-labelledby="listHeading">
+      <h2 id="listHeading">My tasks</h2>
+      <ul id="taskList" class="task-list"></ul>
+      <p class="empty" id="emptyState" hidden>
+        No tasks yet. Add your first one above. It is saved on this device
+        even when you are offline.
+      </p>
+    </section>
+  </main>
+
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+    <form method="dialog">
+      <h2 id="deleteTitle">Delete this task?</h2>
+      <p id="deleteTaskName"></p>
+      <div class="dialog-actions">
+        <button value="cancel" class="btn btn--quiet" autofocus>Cancel</button>
+        <button value="delete" class="btn btn--danger">Delete task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <template id="taskTemplate">
+    <li class="task">
+      <label class="task-check">
+        <input type="checkbox">
+        <span class="task-title"></span>
+      </label>
+      <div class="task-meta">
+        <a class="pin" target="_blank" rel="noopener" hidden>
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12Z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="var(--paper)"/></svg>
+          <span class="pin-coords"></span>
+          <span class="pin-accuracy"></span>
+        </a>
+        <span class="sync-state"></span>
+      </div>
+      <button type="button" class="btn btn--quiet task-delete">Delete</button>
+    </li>
+  </template>
+</body>
+</html>

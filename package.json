@@ -1,0 +1,29 @@
+{
+	"name": "mad-indexeddb-mongo-tasks",
+	"version": "1.0.0",
+	"description": "",
+	"main": "server.js",
+	"scripts": {
+		"dev": "nodemon server.js"
+	},
+	"keywords": [],
+	"author": "",
+	"license": "ISC",
+	"devEngines": {
+		"packageManager": {
+			"name": "pnpm",
+			"version": "12.21.0",
+			"onFail": "download"
+		}
+	},
+	"packageManager": "pnpm@12.21.0",
+	"type": "module",
+	"dependencies": {
+		"express": "^5.3.0",
+		"mongodb": "^7.9.0"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.8",
+		"nodemon": "^3.1.14"
+	}
+}
