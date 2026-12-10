@@ -1,3 +1,4 @@
+import path from "node:path";
 import express from "express";
 import { MongoClient, ObjectId } from "mongodb";
 import { sanitizeLocation } from "./public/location.js";
@@ -11,7 +12,7 @@ const client = new MongoClient(
 );
 
 app.use(express.json());
-app.use(express.static("public"));
+app.use(express.static(path.join(import.meta.dirname, "public")));
 
 await client.connect();
 console.log("Connected to MongoDB");
@@ -27,10 +28,6 @@ const tasks = db.collection("Tasks");
 function isMongoId(value) {
 	return typeof value === "string" && /^[a-f\d]{24}$/i.test(value);
 }
-
-app.get("/", (req, res) => {
-	res.render("index")
-})
 
 app.get("/api/tasks", async (_req, res) => {
 	try {
