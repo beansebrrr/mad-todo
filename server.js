@@ -28,6 +28,10 @@ function isMongoId(value) {
 	return typeof value === "string" && /^[a-f\d]{24}$/i.test(value);
 }
 
+app.get("/", (req, res) => {
+	res.render("index")
+})
+
 app.get("/api/tasks", async (_req, res) => {
 	try {
 		const allTasks = await tasks.find({}).toArray();
